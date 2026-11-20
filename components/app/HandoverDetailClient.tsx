@@ -10,7 +10,8 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Loader2 } from 'lucide-react'
 import { format } from 'date-fns'
 import { ptBR } from 'date-fns/locale'
-import { ArrowRight, Lock, CheckCircle2, ArrowLeft, ImageOff } from 'lucide-react'
+import { ArrowRight, Lock, CheckCircle2, ArrowLeft, ImageOff, ZoomIn } from 'lucide-react'
+import { PhotoLightbox, type PhotoSlide } from './PhotoLightbox'
 
 const STATUS_LABELS: Record<string, string> = {
   vazio: 'Vazio',
@@ -72,6 +73,7 @@ type RecordData = {
 export function HandoverDetailClient({ id }: { id: string }) {
   const [record, setRecord] = useState<RecordData | null>(null)
   const [loading, setLoading] = useState(true)
+  const [viewer, setViewer] = useState<{ phase: 'departure' | 'return'; index: number } | null>(null)
   const router = useRouter()
 
   useEffect(() => {
@@ -86,6 +88,9 @@ export function HandoverDetailClient({ id }: { id: string }) {
   if (!record) return null
 
   const isOpen = record.status === 'aberto'
+  const departureSlides = buildSlides(record.departurePhotos)
+  const returnSlides = buildSlides(record.returnPhotos)
+  const viewerSlides = viewer?.phase === 'return' ? returnSlides : departureSlides
 
   return (
     <div className="mx-auto max-w-3xl space-y-4 p-4">
@@ -193,17 +198,10 @@ export function HandoverDetailClient({ id }: { id: string }) {
               </div>
             </div>
           ) : (
-            PHOTO_KEYS.map((p) => {
-              const pid = record.departurePhotos?.[p.key]
-              if (!pid) return null
-              return (
-                <div key={p.key} className="space-y-1">
-                  <p className="text-sm font-medium">{p.label}</p>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={`/api/photos/${pid}`} alt={p.label} className="w-full rounded-lg border object-contain" loading="lazy" />
-                </div>
-              )
-            })
+            <PhotoGrid
+              slides={departureSlides}
+              onOpen={(index) => setViewer({ phase: 'departure', index })}
+            />
           )}
         </CardContent>
       </Card>
@@ -249,23 +247,55 @@ export function HandoverDetailClient({ id }: { id: string }) {
                   </div>
                 </div>
               ) : (
-                PHOTO_KEYS.map((p) => {
-                  const pid = record.returnPhotos?.[p.key]
-                  if (!pid) return null
-                  return (
-                    <div key={p.key} className="space-y-1">
-                      <p className="text-sm font-medium">{p.label}</p>
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={`/api/photos/${pid}`} alt={p.label} className="w-full rounded-lg border object-contain" loading="lazy" />
-                    </div>
-                  )
-                })
+                <PhotoGrid
+                  slides={returnSlides}
+                  onOpen={(index) => setViewer({ phase: 'return', index })}
+                />
               )}
             </CardContent>
           </Card>
         </>
       )}
+
+      <PhotoLightbox
+        slides={viewerSlides}
+        index={viewer ? viewer.index : -1}
+        onClose={() => setViewer(null)}
+      />
     </div>
+  )
+}
+
+function buildSlides(photos?: Record<string, string>): PhotoSlide[] {
+  if (!photos) return []
+  return PHOTO_KEYS.flatMap((p) => {
+    const pid = photos[p.key]
+    return pid ? [{ src: `/api/photos/${pid}`, title: p.label }] : []
+  })
+}
+
+function PhotoGrid({ slides, onOpen }: { slides: PhotoSlide[]; onOpen: (index: number) => void }) {
+  return (
+    <>
+      {slides.map((slide, index) => (
+        <div key={slide.src} className="space-y-1">
+          <p className="text-sm font-medium">{slide.title}</p>
+          <button
+            type="button"
+            onClick={() => onOpen(index)}
+            aria-label={`Ampliar foto: ${slide.title}`}
+            className="group relative block w-full cursor-zoom-in overflow-hidden rounded-lg border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={slide.src} alt={slide.title} className="w-full object-contain" loading="lazy" />
+            <span className="pointer-events-none absolute bottom-2 right-2 flex items-center gap-1 rounded-full bg-black/60 px-2 py-1 text-xs text-white transition-opacity group-hover:bg-black/75">
+              <ZoomIn className="h-3.5 w-3.5" />
+              Ampliar
+            </span>
+          </button>
+        </div>
+      ))}
+    </>
   )
 }
 

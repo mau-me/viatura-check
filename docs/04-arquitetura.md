@@ -24,6 +24,7 @@
 | Autenticação (futuro) | jsonwebtoken + bcryptjs | `9.0.3` / `3.0.3` |
 | Utilitários | clsx, tailwind-merge, class-variance-authority, tw-animate-css | — |
 | Exportação ZIP | archiver | `7.0.1` |
+| Visualizador de fotos | yet-another-react-lightbox (Zoom, Captions) | `3.33.0` |
 
 > **Nota:** as dependências `jsonwebtoken` e `bcryptjs` já estão instaladas, prontas para a fase 2 de
 > autenticação (ver [03-funcionalidades-futuras.md](./03-funcionalidades-futuras.md#11-autenticação-com-login)).

@@ -258,9 +258,17 @@ Vazio / 1/4 / 2/4 / 3/4 / Cheio. Itens do tipo **opção** usam Cartão / Talão
 Quando as fotos de uma fase foram removidas do GridFS pela limpeza de armazenamento, a seção exibe
 um aviso com a data da remoção em vez das imagens.
 
+**Visualizador de fotos:** tocar ou clicar numa foto abre a imagem em tela cheia, com o rótulo como
+legenda.
+- Mobile: pinça ou toque duplo para zoom, arrastar para mover a imagem ampliada, deslizar para o lado
+  para trocar de foto e deslizar para baixo para fechar
+- Desktop: roda do mouse ou botões +/− para zoom, setas do teclado para navegar e `Esc` para fechar
+- A navegação fica restrita às fotos da mesma fase (carga ou devolução)
+
 **Arquivos:**
 - `app/admin/[id]/page.tsx` — server wrapper com role guard
 - `components/app/HandoverDetailClient.tsx` — client component do detalhe
+- `components/app/PhotoLightbox.tsx` — visualizador com zoom (`yet-another-react-lightbox`)
 
 ---
 
