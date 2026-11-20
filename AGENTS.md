@@ -28,6 +28,10 @@ Toda a documentação vive em `docs/` (portal: `docs/README.md`, guia de escrita
 - **shadcn/ui estilo `base-nova`** (`components.json`): `<Button>` usa prop `render` (não `asChild`);
   componentes baseados em `@base-ui/react` (RadioGroup usa `value`/`onValueChange`; AlertDialog usa
   `open`/`onOpenChange`). Não assumir API do shadcn "clássico" (Radix).
+- **Refs no base-nova (React 18)**: o código gerado pelo shadcn base-nova assume React 19 (`ref` como
+  prop). Todo componente de `components/ui` usado como `render` de um componente Base UI (ex.:
+  `PopoverTrigger render={<Button />}`) precisa de `React.forwardRef`, senão o trigger perde o ref e o
+  popup abre e fecha sozinho.
 - **Tailwind v4** (CSS-first): `postcss.config.mjs` usa `@tailwindcss/postcss`; tokens em
   `app/globals.css` com `@theme inline`. `tailwind.config.ts` é **residual/inativo** — não confiar nele
   nem usá-lo para configuração.
