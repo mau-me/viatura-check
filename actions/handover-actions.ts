@@ -9,6 +9,7 @@ import { getSession } from '@/lib/jwt'
 import { findUserByMatricula } from '@/lib/auth'
 import { escapeRegExp } from '@/lib/utils'
 import { isStaff } from '@/lib/roles'
+import { notifyHandoverAlteration } from '@/lib/notifications'
 
 const MAX_PHOTO_SIZE = (parseInt(process.env.MAX_PHOTO_SIZE_MB || '2') || 2) * 1024 * 1024
 
@@ -252,6 +253,21 @@ export async function createDepartureAction(formData: FormData) {
     } catch (insertError) {
       await deletePhotos(Object.values(photoIds))
       throw insertError
+    }
+
+    if (Object.values(parsed.data.departureChecklist).includes('alteracao')) {
+      try {
+        await notifyHandoverAlteration(db, {
+          handoverId: result.insertedId,
+          prefix: parsed.data.prefix,
+          plate: parsed.data.plate,
+          officer: parsed.data.departureOfficer,
+          checklist: parsed.data.departureChecklist,
+          createdAt: now,
+        })
+      } catch (notifyError) {
+        console.error('Erro ao gerar notificação de alteração:', notifyError)
+      }
     }
 
     revalidatePath('/')
@@ -533,6 +549,7 @@ export async function deleteHandoverAction(id: string) {
     await deletePhotos(photoIds)
 
     await db.collection('handovers').deleteOne({ _id: new ObjectId(id) })
+    await db.collection('notifications').deleteMany({ handoverId: new ObjectId(id) })
     revalidatePath('/')
     revalidatePath('/admin')
     return { success: true }

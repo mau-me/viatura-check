@@ -5,7 +5,8 @@ import { useTheme } from 'next-themes'
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
 import { useAuth } from './AuthContext'
-import type { Role } from '@/lib/roles'
+import { isStaff, type Role } from '@/lib/roles'
+import { NotificationBell } from './NotificationBell'
 
 interface HeaderProps {
   user: {
@@ -68,6 +69,8 @@ export function Header({
 
         <div className="flex items-center gap-1">
           <span className="text-sm font-medium mr-2">Olá, {firstName}</span>
+
+          {isStaff(user.role) && <NotificationBell />}
 
           <Button
             variant="ghost"

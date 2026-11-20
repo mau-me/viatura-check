@@ -139,6 +139,16 @@ Todas exigem papel `root` (`requireRoot`, conferido no banco).
 | `getOrphanPhotosAction()` | Lista fotos sem referência há mais de 1h |
 | `purgeOrphanPhotosAction()` | Remove fotos órfãs (bloqueado sem registros) |
 
+### 3.4 `actions/notification-actions.ts`
+
+Todas exigem papel `admin` ou `root` (`requireAdmin`).
+
+| Action | Descrição |
+|---|---|
+| `getNotificationsAction()` | 20 notificações mais recentes, com `read` e `unreadCount` do usuário |
+| `markNotificationReadAction(id)` | Marca uma notificação como lida para o usuário |
+| `markAllNotificationsReadAction()` | Marca todas como lidas para o usuário |
+
 ---
 
 ## 4. Middleware

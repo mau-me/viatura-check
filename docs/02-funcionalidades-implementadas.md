@@ -22,6 +22,7 @@
 13. [Servir fotos via API (`/api/photos/[id]`)](#13-servir-fotos-via-api-apiphotosid)
 14. [PWA e tema](#14-pwa-e-tema)
 15. [Monitoramento de armazenamento e limpeza de fotos](#15-monitoramento-de-armazenamento-e-limpeza-de-fotos)
+16. [Notificações de alteração](#16-notificações-de-alteração)
 
 ---
 
@@ -396,10 +397,42 @@ download prévio em ZIP.
 
 ---
 
+## 16. Notificações de alteração
+
+**Status:** ✅ Implementado
+**Requisitos:** RF-10
+**Acesso:** admin e root
+
+**O que faz:** toda carga registrada com pelo menos um item do checklist em "Alteração" gera uma
+notificação para os administradores. Um sino no cabeçalho mostra a quantidade de não lidas e abre a
+lista; tocar numa notificação marca como lida e abre o registro em `/admin/[id]`.
+- Sino visível em todas as telas para admin e root (usuário comum não vê)
+- Contador de não lidas (`9+` acima de 9) e "Marcar todas como lidas"
+- Cada item mostra viatura (prefixo ou placa), itens com alteração, policial e tempo relativo
+- Atualização a cada 60 s, ao voltar para a aba e ao abrir a lista
+- Painel com largura limitada e rolagem para caber no celular
+
+**Arquivos:**
+- `components/app/NotificationBell.tsx` — sino, contador e lista
+- `components/app/Header.tsx` — exibe o sino para `isStaff`
+- `actions/notification-actions.ts` — listar, marcar como lida e marcar todas
+- `lib/notifications.ts` — criação da notificação e índice TTL
+- `actions/handover-actions.ts` — dispara a notificação em `createDepartureAction`
+
+**Regras de negócio:**
+- Só a carga gera notificação (a devolução não tem checklist)
+- A leitura é individual: cada admin tem o próprio estado de lida (`readBy`)
+- Falha ao gerar a notificação não impede o registro da carga
+- Excluir o registro apaga as notificações dele
+- Notificações expiram após 90 dias (índice TTL em `createdAt`)
+- Apenas dentro do app; notificações push estão em `03-funcionalidades-futuras.md` (4.4)
+
+---
+
 ## Componentes de UI disponíveis (shadcn/ui)
 
 Todos em `components/ui/`:
 
 `alert`, `alert-dialog`, `avatar`, `badge`, `button`, `card`, `checkbox`, `dialog`, `drawer`,
-`dropdown-menu`, `input`, `label`, `radio-group`, `scroll-area`, `select`, `separator`, `sheet`,
+`dropdown-menu`, `input`, `label`, `popover`, `radio-group`, `scroll-area`, `select`, `separator`, `sheet`,
 `skeleton`, `sonner`, `switch`, `table`, `tabs`, `textarea`.

@@ -262,3 +262,25 @@ db.vehicles.createIndex({ plate: 1 })
 
 - `purge`: limpeza das fotos de registros fechados (seleção da aba Armazenamento).
 - `orphans`: limpeza de arquivos sem referência em `handovers`.
+
+## 9. Coleção `notifications` — notificações para administradores
+
+```js
+{
+  _id: ObjectId,
+  type: "alteracao",
+  handoverId: ObjectId,             // registro que gerou a notificação
+  title: "7.1301",                  // prefixo ou placa
+  message: "2 alterações: Condições dos Pneus, Extintor",
+  officer: "Sd João da Silva",
+  items: ["Condições dos Pneus", "Extintor"],
+  createdAt: ISODate(...),
+  readBy: ["<userId>"]              // session.sub de quem já leu
+}
+```
+
+- Criada em `createDepartureAction` quando algum item do checklist está em `alteracao`.
+- Um documento por evento, compartilhado entre os administradores; a leitura é individual.
+- Índice TTL `{ createdAt: 1 }` com `expireAfterSeconds` de 90 dias, criado automaticamente na
+  primeira notificação (`lib/notifications.ts`).
+- Removida junto com o registro em `deleteHandoverAction`.

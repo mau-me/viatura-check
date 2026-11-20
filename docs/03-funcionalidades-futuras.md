@@ -113,28 +113,6 @@ final da carga como km inicial da devolução.
 **Descrição:** registro de quem alterou/excluiu e timestamps de auditoria; impedir edição direta do
 registro submetido (edição apenas por admin, com log).
 
-### 2.7 Zoom de fotos no detalhe do registro
-
-**Status:** 🔮 Futuro
-**Prioridade:** P2
-
-**Descrição:** no detalhe de um registro já salvo (`/admin/[id]`), cada foto poderá ser clicada e
-ampliada de forma individual, ocupando a tela, para melhor visualização de detalhes. Hoje as fotos
-são exibidas em miniatura (cards do grid em `app/admin/[id]/page.tsx:91`) sem interação.
-
-**Impacto técnico:**
-- `app/admin/[id]/page.tsx` — tornar as `<img>` clicáveis e manter o estado da foto ampliada
-  (`photos` é o único estado; hoje a página só tem `record` e `loading`)
-- Novo componente (ex.: `components/app/PhotoLightbox.tsx`) com overlay em tela cheia
-- UI existente: shadcn `Dialog`/`AlertDialog` (base-nova) ou overlay customizado com botão de fechar
-
-**Passos sugeridos:**
-1. Criar o componente de ampliação (overlay em tela cheia, fundo escuro, botão fechar).
-2. Envolver cada `<img>` de `app/admin/[id]/page.tsx:99` com clique que abre o overlay.
-3. Renderizar a foto via `/api/photos/[id]` (mesma rota já usada na miniatura).
-
-**Dependências:** nenhuma (reusa a rota de fotos existente).
-
 ---
 
 ## 3. Produtividade do policial
@@ -203,7 +181,13 @@ promessa de "offline parcial" do PWA.
 **Prioridade:** P3
 
 **Descrição:** envio periódico para supervisores (CRON + e-mail) e notificações web push para
-registros com "Com Alteração".
+registros com "Com Alteração". As notificações dentro do app (sino no cabeçalho) já existem; ver
+`02-funcionalidades-implementadas.md` (16).
+
+**Impacto técnico (web push):**
+- Chaves VAPID e coleção de inscrições por usuário
+- Service worker customizado no `next-pwa` para receber `push` e abrir `/admin/[id]`
+- Disparo a partir de `lib/notifications.ts`, junto da notificação no app
 
 ---
 

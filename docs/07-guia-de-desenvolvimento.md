@@ -139,3 +139,5 @@ npx vercel             # primeiro deploy
   podem receber `photoStats` com `npm run db:photo-stats` (use `-- --dry-run` primeiro).
 - **Fotos órfãs:** a mesma aba lista e remove arquivos sem referência há mais de 1h.
 - **Auditoria:** operações ficam em `photo_cleanup_logs` (`action`, `by`, `at`, `photoCount`, `bytes`).
+- **Notificações:** a coleção `notifications` tem índice TTL de 90 dias em `createdAt`, criado
+  automaticamente na primeira notificação; não precisa de limpeza manual.
