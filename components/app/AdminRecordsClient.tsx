@@ -138,7 +138,7 @@ export function AdminRecordsClient() {
                 <div>
                   <div className="flex items-center gap-2">
                     <div>
-                      <p className="font-mono font-semibold">{r.prefix || r.plate}</p>
+                      <p className="prefixo text-xl">{r.prefix || r.plate}</p>
                       {r.prefix && r.plate && r.plate !== r.prefix && (
                         <p className="text-xs text-muted-foreground">{r.plate}</p>
                       )}
@@ -161,7 +161,7 @@ export function AdminRecordsClient() {
                   </p>
                 </div>
                 <div className="flex items-center gap-2">
-                  {r.hasDepartureAlteration && <Badge variant="destructive">Com Alteração</Badge>}
+                  {r.hasDepartureAlteration && <Badge variant="destructive" className="bg-warning/12 text-warning dark:bg-warning/20">Com Alteração</Badge>}
                   {(r.photosPurged?.departure || r.photosPurged?.return) && (
                     <Badge variant="outline">
                       <ImageOff className="mr-1 h-3 w-3" />
@@ -196,7 +196,7 @@ export function AdminRecordsClient() {
           <AlertDialogHeader>
             <AlertDialogTitle>Excluir registro?</AlertDialogTitle>
             <AlertDialogDescription>
-              O registro <span className="font-mono">{deleteTarget?.prefix || deleteTarget?.plate}</span> e suas fotos serão
+              O registro <span className="font-heading font-semibold">{deleteTarget?.prefix || deleteTarget?.plate}</span> e suas fotos serão
               excluídos permanentemente. Esta ação não pode ser desfeita.
             </AlertDialogDescription>
           </AlertDialogHeader>
@@ -215,7 +215,7 @@ export function AdminRecordsClient() {
           <AlertDialogHeader>
             <AlertDialogTitle>Fechar registro?</AlertDialogTitle>
             <AlertDialogDescription>
-              O registro <span className="font-mono">{closeTarget?.prefix || closeTarget?.plate}</span> será marcado como fechado
+              O registro <span className="font-heading font-semibold">{closeTarget?.prefix || closeTarget?.plate}</span> será marcado como fechado
               sem registro de devolução. Esta ação não pode ser desfeita.
             </AlertDialogDescription>
           </AlertDialogHeader>

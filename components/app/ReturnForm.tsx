@@ -124,8 +124,8 @@ export function ReturnForm({ id }: { id: string }) {
         Voltar para Minhas Viaturas
       </Button>
 
-      <header className="text-center">
-        <h1 className="text-2xl font-bold">Devolução de Viatura</h1>
+      <header className="space-y-0.5 pt-1">
+        <h1 className="text-[1.75rem] font-bold leading-8 tracking-tight">Devolução de Viatura</h1>
         <p className="text-muted-foreground">Registrar retorno do veículo</p>
       </header>
 
@@ -133,7 +133,7 @@ export function ReturnForm({ id }: { id: string }) {
         <CardContent className="py-4">
           <div className="flex items-center justify-between">
             <div>
-              <p className="font-mono text-lg font-bold">{record.prefix || record.plate}</p>
+              <p className="prefixo text-[2.5rem]">{record.prefix || record.plate}</p>
               {record.prefix && record.plate && record.plate !== record.prefix && (
                 <p className="text-xs text-muted-foreground">{record.plate}</p>
               )}

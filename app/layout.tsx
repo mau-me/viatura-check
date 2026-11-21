@@ -1,20 +1,22 @@
 import type { Metadata, Viewport } from "next";
-import localFont from "next/font/local";
+import { Barlow, Barlow_Semi_Condensed } from "next/font/google";
 import { ThemeProvider } from "next-themes";
 import { cn } from "@/lib/utils";
 import { Toaster } from "@/components/ui/sonner";
 import { SessionProvider } from "@/components/app/SessionProvider";
 import "./globals.css";
 
-const geistSans = localFont({
-  src: "./fonts/GeistVF.woff",
-  variable: "--font-geist-sans",
-  weight: "100 900",
+const barlow = Barlow({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-barlow",
+  display: "swap",
 });
-const geistMono = localFont({
-  src: "./fonts/GeistMonoVF.woff",
-  variable: "--font-geist-mono",
-  weight: "100 900",
+const barlowSemiCondensed = Barlow_Semi_Condensed({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  variable: "--font-barlow-semi-condensed",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -36,7 +38,10 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 1,
-  themeColor: "#000000",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#1f4d33" },
+    { media: "(prefers-color-scheme: dark)", color: "#141a15" },
+  ],
 };
 
 export default function RootLayout({
@@ -49,20 +54,11 @@ export default function RootLayout({
       <body
         className={cn(
           "min-h-dvh font-sans antialiased",
-          geistSans.variable,
-          geistMono.variable
+          barlow.variable,
+          barlowSemiCondensed.variable
         )}
       >
-        <div
-          data-bg
-          className="fixed inset-0 -z-10"
-          style={{
-            backgroundImage: "url(/marpat.jpg)",
-            backgroundSize: "cover",
-            backgroundPosition: "center",
-            backgroundAttachment: "fixed",
-          }}
-        />
+        <div aria-hidden className="marpat-fundo pointer-events-none fixed inset-0 -z-10" />
         <ThemeProvider
           attribute="class"
           defaultTheme="system"

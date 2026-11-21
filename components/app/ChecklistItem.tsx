@@ -33,42 +33,42 @@ export function ChecklistItem({ slug, label, type = 'boolean', options, value, o
   }
 
   return (
-    <div className="space-y-3 rounded-lg border p-3">
+    <div className="space-y-3 rounded-lg border bg-card p-3.5">
       <div className={cn(
         'flex flex-col gap-2',
         type === 'boolean' ? 'sm:flex-row sm:items-center sm:justify-between sm:gap-3' : 'sm:flex-col sm:gap-2'
       )}>
-        <Label className="text-sm font-medium leading-tight">{label}</Label>
+        <Label className="text-base font-semibold leading-tight">{label}</Label>
         <RadioGroup
           name={`check_${slug}`}
           value={status}
           onValueChange={handleChange}
-          className="flex w-full flex-row flex-wrap gap-3"
+          className="flex w-full flex-row flex-wrap gap-x-5 gap-y-3"
         >
           {type === 'boolean' ? (
             <>
-              <div className="flex items-center gap-1.5">
+              <label className="flex min-h-11 items-center gap-2">
                 <RadioGroupItem value="ok" className="data-checked:bg-primary" />
-                <span className="text-sm">OK</span>
-              </div>
-              <div className="flex items-center gap-1.5">
-                <RadioGroupItem value="alteracao" className="data-checked:bg-destructive" />
-                <span className="text-sm">Com Alteração</span>
-              </div>
+                <span className="text-base">OK</span>
+              </label>
+              <label className="flex min-h-11 items-center gap-2">
+                <RadioGroupItem value="alteracao" className="data-checked:border-warning data-checked:bg-warning" />
+                <span className="text-base">Com Alteração</span>
+              </label>
             </>
           ) : type === 'level' ? (
             LEVEL_OPTIONS.map((opt) => (
-              <div key={opt.value} className="flex items-center gap-1.5">
+              <label key={opt.value} className="flex min-h-11 items-center gap-2">
                 <RadioGroupItem value={opt.value} className="data-checked:bg-primary" />
-                <span className="text-sm">{opt.label}</span>
-              </div>
+                <span className="text-base">{opt.label}</span>
+              </label>
             ))
           ) : (
             (options || []).map((opt) => (
-              <div key={opt.value} className="flex items-center gap-1.5">
+              <label key={opt.value} className="flex min-h-11 items-center gap-2">
                 <RadioGroupItem value={opt.value} className="data-checked:bg-primary" />
-                <span className="text-sm">{opt.label}</span>
-              </div>
+                <span className="text-base">{opt.label}</span>
+              </label>
             ))
           )}
         </RadioGroup>

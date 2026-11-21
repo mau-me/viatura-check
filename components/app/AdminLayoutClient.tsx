@@ -45,7 +45,7 @@ function AdminLayoutContent({ user, children }: AdminLayoutClientProps) {
   }
 
   return (
-    <div className="min-h-screen bg-background/60">
+    <div className="min-h-screen">
       <Header
         user={user}
         isMobileSidebarOpen={isMobileSidebarOpen}

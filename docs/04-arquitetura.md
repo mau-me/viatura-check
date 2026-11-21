@@ -25,6 +25,26 @@
 | Utilitários | clsx, tailwind-merge, class-variance-authority, tw-animate-css | — |
 | Exportação ZIP | archiver | `7.0.1` |
 | Visualizador de fotos | yet-another-react-lightbox (Zoom, Captions) | `3.33.0` |
+| Tipografia | Barlow (texto) + Barlow Semi Condensed (títulos e prefixos) via `next/font/google` | — |
+
+### Identidade visual
+
+Tokens em `app/globals.css`, com a paleta tirada do brasão da CIPE Polo Industrial:
+
+| Token | Claro | Escuro | Uso |
+|---|---|---|---|
+| `primary` (mata) | `#1F4D33` | `#5FA37A` | ação principal, prefixo, item ativo |
+| `brand` (couro) | `#7A4524` | `#C08A5E` | faixa de identidade (`.faixa-marpat`) |
+| `warning` (sol) | `#B05515` | `#E59145` | "Com Alteração" e notificações |
+| `destructive` | `#B42318` | `#F06A5B` | excluir e erros |
+| `background` | `#F1F2EC` | `#141A15` | fundo |
+
+- `.prefixo`: prefixo e placa da viatura em Barlow Semi Condensed 700 com `tabular-nums`.
+- `.marpat-fundo`: fundo de toda a aplicação com o tecido marpat (padrão da farda das CIPEs), em
+  mosaico no tamanho nativo e com `image-rendering: pixelated`. Um véu da cor de fundo preserva a
+  legibilidade; a intensidade é ajustada por `--marpat-veu` (84% no claro, 80% no escuro).
+- `.faixa-marpat`: a mesma textura, mais forte e recortada em couro, no topo da tela de login.
+- Alvos de toque de 44 px: `Button` padrão, inputs, selects e linhas do checklist.
 
 > **Nota:** as dependências `jsonwebtoken` e `bcryptjs` já estão instaladas, prontas para a fase 2 de
 > autenticação (ver [03-funcionalidades-futuras.md](./03-funcionalidades-futuras.md#11-autenticação-com-login)).

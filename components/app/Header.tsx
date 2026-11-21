@@ -42,7 +42,7 @@ export function Header({
 
   return (
     <header className={cn(
-      'fixed top-0 left-0 right-0 z-40 h-16 border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60',
+      'fixed top-0 left-0 right-0 z-40 h-16 border-b bg-card',
       'lg:pl-64'
     )}>
       <div className="flex h-full items-center justify-between px-4 lg:px-6">
@@ -63,7 +63,7 @@ export function Header({
               alt="Viatura"
               className="h-10 w-10 object-contain lg:h-10 lg:w-10"
             />
-            <span className="hidden font-bold text-xl lg:inline">Viatura</span>
+            <span className="hidden font-heading text-xl font-bold lg:inline">Viatura</span>
           </a>
         </div>
 

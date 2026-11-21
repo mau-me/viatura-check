@@ -32,7 +32,7 @@ export function Sidebar({ user, isOpen, onClose }: SidebarProps) {
     <>
       <div
         className={cn(
-          'fixed inset-0 z-40 bg-background/80 backdrop-blur-sm lg:hidden',
+          'fixed inset-0 z-40 bg-foreground/40 lg:hidden',
           isOpen ? 'block' : 'hidden'
         )}
         onClick={onClose}
@@ -41,7 +41,7 @@ export function Sidebar({ user, isOpen, onClose }: SidebarProps) {
 
       <aside
         className={cn(
-          'fixed top-16 left-0 z-50 h-[calc(100vh-4rem)] w-64 border-r bg-background transition-transform duration-200 lg:translate-x-0',
+          'fixed top-16 left-0 z-50 h-[calc(100vh-4rem)] w-64 border-r bg-sidebar transition-transform duration-200 lg:translate-x-0',
           isOpen ? 'translate-x-0' : '-translate-x-full'
         )}
         aria-label="Navegação principal"

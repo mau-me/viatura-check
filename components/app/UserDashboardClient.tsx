@@ -74,14 +74,14 @@ export function UserDashboardClient() {
   }
 
   return (
-    <div className="mx-auto max-w-md space-y-4 p-4">
-      <header className="text-center">
-        <h1 className="text-2xl font-bold">Minhas Viaturas</h1>
+    <div className="mx-auto max-w-md space-y-5 py-2">
+      <header className="space-y-0.5 pt-1">
+        <h1 className="text-[1.75rem] font-bold leading-8 tracking-tight">Minhas Viaturas</h1>
         <p className="text-muted-foreground">Controle de viaturas</p>
       </header>
 
       {openRecord ? (
-        <Card className="border-primary/50 bg-primary/5">
+        <Card className="border-l-4 border-l-primary">
           <CardHeader className="pb-2">
             <div className="flex items-center justify-between">
               <CardTitle className="flex items-center gap-2 text-base">
@@ -96,7 +96,7 @@ export function UserDashboardClient() {
           </CardHeader>
           <CardContent className="space-y-3">
             <div>
-              <p className="font-mono text-lg font-bold">{openRecord.prefix || openRecord.plate}</p>
+              <p className="prefixo text-[2.5rem]">{openRecord.prefix || openRecord.plate}</p>
               {openRecord.prefix && openRecord.plate && openRecord.plate !== openRecord.prefix && (
                 <p className="text-xs text-muted-foreground">{openRecord.plate}</p>
               )}
@@ -144,12 +144,12 @@ export function UserDashboardClient() {
 
       {history.length > 0 && (
         <div className="space-y-3">
-          <h2 className="text-sm font-semibold text-muted-foreground">Histórico</h2>
+          <h2 className="text-lg font-semibold">Histórico</h2>
           {history.map((r) => (
             <Card key={r._id} className="cursor-pointer" onClick={() => router.push(`/admin/${r._id}`)}>
               <CardContent className="flex items-center justify-between p-4">
                 <div>
-                  <p className="font-mono font-semibold">{r.prefix || r.plate}</p>
+                  <p className="prefixo text-xl">{r.prefix || r.plate}</p>
                   {r.prefix && r.plate && r.plate !== r.prefix && (
                     <p className="text-xs text-muted-foreground">{r.plate}</p>
                   )}

@@ -105,9 +105,9 @@ export function DepartureForm() {
   }
 
   return (
-    <div className="mx-auto max-w-md space-y-4 p-4">
-      <header className="text-center">
-        <h1 className="text-2xl font-bold">Carga de Viatura</h1>
+    <div className="mx-auto max-w-md space-y-5 py-2">
+      <header className="space-y-0.5 pt-1">
+        <h1 className="text-[1.75rem] font-bold leading-8 tracking-tight">Carga de Viatura</h1>
         <p className="text-muted-foreground">Registrar saída do veículo</p>
         {user && (
           <p className="mt-1 text-sm text-muted-foreground">
@@ -116,7 +116,7 @@ export function DepartureForm() {
         )}
       </header>
 
-      <form onSubmit={handleSubmit} className="space-y-4">
+      <form onSubmit={handleSubmit} className="space-y-5">
         <Card>
           <CardHeader>
             <CardTitle>Viatura</CardTitle>

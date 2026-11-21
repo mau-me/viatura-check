@@ -95,7 +95,7 @@ export function NotificationBell() {
       >
         <Bell className="h-5 w-5" />
         {unreadCount > 0 && (
-          <span className="absolute -top-0.5 -right-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-destructive px-1 text-[10px] font-semibold leading-none text-white">
+          <span className="absolute -top-0.5 -right-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-warning px-1 text-[10px] font-semibold leading-none text-warning-foreground">
             {badge}
           </span>
         )}
@@ -141,19 +141,19 @@ export function NotificationBell() {
                 onClick={() => handleSelect(notification)}
                 className={cn(
                   'flex w-full items-start gap-2.5 rounded-md px-2 py-2.5 text-left transition-colors hover:bg-accent focus-visible:bg-accent focus-visible:outline-none',
-                  !notification.read && 'bg-destructive/5'
+                  !notification.read && 'bg-warning/8'
                 )}
               >
                 <span
                   className={cn(
                     'mt-1.5 h-2 w-2 shrink-0 rounded-full',
-                    notification.read ? 'bg-transparent' : 'bg-destructive'
+                    notification.read ? 'bg-transparent' : 'bg-warning'
                   )}
                   aria-hidden
                 />
                 <div className="min-w-0 flex-1 space-y-0.5">
                   <div className="flex items-baseline justify-between gap-2">
-                    <span className="font-mono text-sm font-semibold">{notification.title}</span>
+                    <span className="prefixo text-base">{notification.title}</span>
                     <span className="shrink-0 text-[11px] text-muted-foreground">
                       {relativeTime(notification.createdAt)}
                     </span>

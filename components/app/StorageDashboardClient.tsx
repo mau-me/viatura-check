@@ -205,7 +205,7 @@ export function StorageDashboardClient({ maxSelection }: { maxSelection: number 
 
   const percent = stats ? Math.min(100, Math.max(0, stats.percent)) : 0
   const barColor =
-    percent >= 90 ? 'bg-destructive' : percent >= 80 ? 'bg-amber-500' : 'bg-primary'
+    percent >= 90 ? 'bg-destructive' : percent >= 80 ? 'bg-warning' : 'bg-primary'
 
   return (
     <div className="space-y-4">
@@ -243,7 +243,7 @@ export function StorageDashboardClient({ maxSelection }: { maxSelection: number 
               {stats ? (
                 <>
                   <div className="flex items-end justify-between gap-2">
-                    <p className="text-2xl font-bold">{percent.toFixed(1)}%</p>
+                    <p className="font-heading text-3xl font-bold tabular-nums">{percent.toFixed(1)}%</p>
                     <p className="text-xs text-muted-foreground">
                       {formatBytes(stats.usedBytes)} de {stats.limitMb} MB · livre{' '}
                       {formatBytes(stats.freeBytes)}
@@ -379,7 +379,7 @@ export function StorageDashboardClient({ maxSelection }: { maxSelection: number 
                         />
                         <div className="min-w-0 flex-1">
                           <div className="flex flex-wrap items-center gap-2">
-                            <p className="font-mono text-sm font-semibold">
+                            <p className="prefixo text-base">
                               {record.prefix || record.plate}
                             </p>
                             {record.prefix && record.plate && record.plate !== record.prefix && (

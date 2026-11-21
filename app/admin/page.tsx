@@ -48,7 +48,7 @@ export default async function AdminPage({
   return (
     <div className="mx-auto max-w-4xl space-y-6 p-4">
       <header>
-        <h1 className="text-2xl font-bold">Administração</h1>
+        <h1 className="text-[1.75rem] font-bold leading-8 tracking-tight">Administração</h1>
         <p className="text-sm text-muted-foreground">
           {root
             ? 'Gerencie registros, usuários, viaturas e armazenamento do sistema'

@@ -103,7 +103,7 @@ export function HandoverDetailClient({ id }: { id: string }) {
         <CardHeader>
           <div className="flex items-center justify-between">
             <div>
-              <CardTitle className="font-mono">{record.prefix || record.plate}</CardTitle>
+              <CardTitle className="prefixo text-[2.5rem] leading-none">{record.prefix || record.plate}</CardTitle>
               {record.prefix && record.plate && record.plate !== record.prefix && (
                 <p className="text-xs text-muted-foreground">{record.plate}</p>
               )}
@@ -157,13 +157,16 @@ export function HandoverDetailClient({ id }: { id: string }) {
                 <div>
                   <p className="font-medium">{item.label}</p>
                   {isBoolean && status === 'alteracao' && record.departureChecklistObs?.[item.key] && (
-                    <p className="text-sm text-destructive">{record.departureChecklistObs[item.key]}</p>
+                    <p className="text-sm text-warning">{record.departureChecklistObs[item.key]}</p>
                   )}
                 </div>
                 {!status ? (
                   <Badge variant="outline">Não informado</Badge>
                 ) : isBoolean ? (
-                  <Badge variant={status === 'ok' ? 'default' : 'destructive'}>
+                  <Badge
+                    variant={status === 'ok' ? 'default' : 'destructive'}
+                    className="data-[variant=destructive]:bg-warning/12 data-[variant=destructive]:text-warning"
+                  >
                     {status === 'ok' ? 'OK' : 'Com Alteração'}
                   </Badge>
                 ) : (

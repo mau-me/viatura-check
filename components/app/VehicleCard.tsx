@@ -16,7 +16,7 @@ export function VehicleCard({ vehicle, onEdit, onDelete }: VehicleCardProps) {
     <div className="rounded-lg border p-4 space-y-2">
       <div>
         <div className="flex items-center gap-2">
-          <p className="font-mono font-medium">{vehicle.prefix}</p>
+          <p className="prefixo text-xl">{vehicle.prefix}</p>
           <Badge variant={vehicle.isBusy ? 'destructive' : 'outline'}>
             {vehicle.isBusy ? 'Em uso' : 'Disponível'}
           </Badge>

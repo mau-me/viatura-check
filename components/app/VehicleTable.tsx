@@ -44,8 +44,8 @@ export function VehicleTable({ vehicles, onEdit, onDelete }: VehicleTableProps) 
         <TableBody>
           {vehicles.map((v) => (
             <TableRow key={v._id}>
-              <TableCell className="font-mono font-medium">{v.prefix}</TableCell>
-              <TableCell className="font-mono">{v.plate || '—'}</TableCell>
+              <TableCell className="prefixo text-lg">{v.prefix}</TableCell>
+              <TableCell className="font-heading font-medium tabular-nums">{v.plate || '—'}</TableCell>
               <TableCell>{v.model || '—'}</TableCell>
               <TableCell>{v.year || '—'}</TableCell>
               <TableCell>

@@ -113,14 +113,16 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="mx-auto max-w-md space-y-4 p-4">
+    <div className="mx-auto max-w-md space-y-5 px-4 pb-8">
       <header className="text-center space-y-2">
-        <img
-          src="/brasao_cipe_polo_sem_fundo.png"
-          alt="Brasão"
-          className="mx-auto size-24 object-contain"
-        />
-        <h1 className="text-2xl font-bold">Controle de Viatura</h1>
+        <div className="faixa-marpat -mx-4 flex h-40 items-end justify-center rounded-b-2xl sm:mx-0">
+          <img
+            src="/brasao_cipe_polo_sem_fundo.png"
+            alt="Brasão"
+            className="size-28 translate-y-8 object-contain drop-shadow-[0_4px_8px_rgba(0,0,0,0.35)]"
+          />
+        </div>
+        <h1 className="pt-8 text-[1.75rem] font-bold leading-8 tracking-tight">Controle de Viatura</h1>
         <p className="text-muted-foreground">
           {showPasswordInput
             ? 'Acesse sua conta'
