@@ -33,11 +33,11 @@ Tokens em `app/globals.css`, com a paleta tirada do brasão da CIPE Polo Industr
 
 | Token | Claro | Escuro | Uso |
 |---|---|---|---|
-| `primary` (mata) | `#1F4D33` | `#5FA37A` | ação principal, prefixo, item ativo |
+| `primary` (verde-noite) | `#15281E` | `#8DB39A` | ação principal, prefixo, item ativo |
 | `brand` (couro) | `#7A4524` | `#C08A5E` | faixa de identidade (`.faixa-marpat`) |
 | `warning` (sol) | `#B05515` | `#E59145` | "Com Alteração" e notificações |
 | `destructive` | `#B42318` | `#F06A5B` | excluir e erros |
-| `background` | `#F1F2EC` | `#141A15` | fundo |
+| `background` | `#F1F2EC` | `#0F1411` | fundo |
 
 - `.prefixo`: prefixo e placa da viatura em Barlow Semi Condensed 700 com `tabular-nums`.
 - `.marpat-fundo`: fundo de toda a aplicação com o tecido marpat (padrão da farda das CIPEs), em
